@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ClimaPro — Micro-SaaS PWA para Técnicos de Ar-Condicionado Split
 
-## Getting Started
+MVP funcional completo em **Next.js (App Router) + TypeScript + Tailwind CSS + Supabase + Lucide Icons**, 100% em Português do Brasil (`pt-BR`), mobile-first e instalável como PWA.
 
-First, run the development server:
+## Como Executar Agora
 
 ```bash
+cd C:\Users\Dan\.gemini\antigravity\scratch\climapro
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> **Modo Híbrido Inteligente:** Se `.env.local` ainda não tiver chaves do Supabase configuradas, o ClimaPro ativa automaticamente a **Persistência Local** (`.data/climapro-local.json`) para você testar 100% das telas imediatamente — incluindo o botão **"Popular Dados de Demonstração"** (*ClimaFrio Refrigeração*) e os links públicos `/p/[slug]`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como Conectar ao Supabase em Produção
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Crie um projeto no [Supabase](https://supabase.com).
+2. Abra o **SQL Editor** do Supabase e execute o script [`supabase/migrations/001_climapro_schema.sql`](./supabase/migrations/001_climapro_schema.sql) (cria tabelas com RLS, trigger de perfil, bucket `logos` e RPC pública `get_public_proposal`).
+3. Copie `.env.example` para `.env.local` e preencha:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `GEMINI_API_KEY` ou `ANTHROPIC_API_KEY` (opcional para `/api/parse-table`, que já possui parser inteligente local + fallback automático para a Tabela Padrão).
