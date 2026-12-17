@@ -1,0 +1,27 @@
+{
+  "name": "ClimaPro — Orçamentos e OS para Ar-Condicionado",
+  "short_name": "ClimaPro",
+  "description": "Orçamentos em 15 segundos, OS com Garantia Digital, Pix Copia-e-Cola e lembretes de higienização para técnicos de ar-condicionado split.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0284C7",
+  "lang": "pt-BR",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
